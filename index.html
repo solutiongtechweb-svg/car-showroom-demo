@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE MOTORS | Premium Car Showroom</title>
+    <meta name="description" content="Experience luxury like never before. Book a test drive for the finest SUVs, Sedans, and Electric cars at Luxe Motors.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">LUXE<span>MOTORS</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-btns">
+            <button class="btn btn-gold" onclick="openModal()">Book Test Drive</button>
+        </div>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Drive Your <span>Dream</span> Into Reality</h1>
+            <p>Experience the pinnacle of automotive excellence. Discover our curated collection of luxury vehicles designed for performance and comfort.</p>
+            <div class="hero-btns">
+                <a href="#collection" class="btn btn-gold">Explore Collection</a>
+                <button class="btn btn-outline" onclick="openModal()">Enquire Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img reveal">
+                    <img src="assets/showroom.jpg" alt="Showroom Interior">
+                </div>
+                <div class="about-content reveal">
+                    <div class="section-header" style="text-align: left;">
+                        <h2>Legacy of <span>Excellence</span></h2>
+                    </div>
+                    <p>At Luxe Motors, we don't just sell cars; we deliver experiences. With over 25 years of heritage in the luxury automobile industry, we have established ourselves as the premier destination for discerning drivers.</p>
+                    <p>Our showroom features the latest models from world-renowned brands, backed by state-of-the-art service centers and a team of passionate experts dedicated to your satisfaction.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>25+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>10k+</h3>
+                            <p>Happy Clients</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>15</h3>
+                            <p>Global Brands</p>
+                        </div>
+                    </div>
+                    <div class="brands" style="margin-top: 40px;">
+                        <h4 style="margin-bottom: 20px; color: var(--primary-gold); font-size: 0.9rem; text-transform: uppercase;">Our Partners</h4>
+                        <div style="display: flex; gap: 20px; flex-wrap: wrap; opacity: 0.7;">
+                            <span style="border: 1px solid var(--glass-border); padding: 5px 15px; border-radius: 4px;">BMW</span>
+                            <span style="border: 1px solid var(--glass-border); padding: 5px 15px; border-radius: 4px;">Mercedes</span>
+                            <span style="border: 1px solid var(--glass-border); padding: 5px 15px; border-radius: 4px;">Audi</span>
+                            <span style="border: 10px solid var(--glass-border); padding: 5px 15px; border-radius: 4px; border-width: 1px;">Tata</span>
+                            <span style="border: 1px solid var(--glass-border); padding: 5px 15px; border-radius: 4px;">Hyundai</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Collection -->
+    <section class="collection" id="collection">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our <span>Collection</span></h2>
+                <p>Browse through our elite range of vehicles, from powerful SUVs to elegant sedans and eco-friendly electric masterpieces.</p>
+            </div>
+
+            <div class="filters reveal">
+                <button class="filter-btn active" data-filter="all">All Cars</button>
+                <button class="filter-btn" data-filter="suv">SUVs</button>
+                <button class="filter-btn" data-filter="sedan">Sedans</button>
+                <button class="filter-btn" data-filter="electric">Electric</button>
+            </div>
+
+            <div class="car-grid reveal" id="carGrid">
+                <!-- Car Cards will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- EMI Calculator -->
+    <section class="emi-section" id="emi-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>EMI <span>Calculator</span></h2>
+                <p>Plan your luxury purchase with our easy-to-use finance calculator.</p>
+            </div>
+            <div class="emi-container reveal">
+                <div class="emi-grid">
+                    <div class="emi-inputs">
+                        <div class="input-group">
+                            <label>Vehicle Price (₹)</label>
+                            <input type="number" id="carPrice" value="5000000">
+                        </div>
+                        <div class="input-group">
+                            <label>Down Payment (₹)</label>
+                            <input type="number" id="downPayment" value="1000000">
+                        </div>
+                        <div class="input-group">
+                            <label>Interest Rate (%)</label>
+                            <input type="number" id="interestRate" value="8.5" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label>Tenure (Years)</label>
+                            <input type="number" id="tenure" value="5">
+                        </div>
+                        <button class="btn btn-gold" style="width: 100%;" onclick="calculateEMI()">Calculate</button>
+                    </div>
+                    <div class="emi-result">
+                        <h3>Estimated Monthly EMI</h3>
+                        <p class="emi-amount" id="emiValue">₹ 0</p>
+                        <p style="color: var(--gray-text);">*Excluding taxes and additional charges</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers" id="offers">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Exclusive <span>Offers</span></h2>
+            </div>
+            <div class="offer-card reveal">
+                <div class="offer-text">
+                    <h3>Exchange Bonanza</h3>
+                    <p>Get the best value for your old car with an additional bonus of up to ₹1,00,000.</p>
+                </div>
+                <button class="btn btn-outline" style="border-color: var(--darker-bg); color: var(--darker-bg);">Avail Now</button>
+            </div>
+            <div class="offer-card reveal" style="background: var(--glass-bg); color: var(--light-text); border: 1px solid var(--primary-gold);">
+                <div class="offer-text">
+                    <h3>Low Interest Finance</h3>
+                    <p>Luxury is now accessible with interest rates starting at just 7.99% p.a.</p>
+                </div>
+                <button class="btn btn-gold">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials" style="padding: var(--section-padding); background: var(--dark-bg);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Customer <span>Stories</span></h2>
+                <p>Hear from our esteemed clients who have experienced the Luxe Motors difference.</p>
+            </div>
+            <div class="testimonial-slider reveal" style="display: flex; overflow-x: auto; gap: 30px; padding: 20px 0; scrollbar-width: none;">
+                <div class="testimonial-card" style="min-width: 350px; background: var(--glass-bg); padding: 30px; border-radius: 10px; border: 1px solid var(--glass-border);">
+                    <div class="stars" style="color: var(--primary-gold); margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"Buying my Range Rover from Luxe Motors was the best decision. The staff was professional, and the delivery was like a celebration."</p>
+                    <div class="client-info" style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #333;"></div>
+                        <div>
+                            <h4 style="color: var(--primary-gold);">Aditya Sharma</h4>
+                            <p style="font-size: 0.8rem; color: var(--gray-text);">Business Executive</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="min-width: 350px; background: var(--glass-bg); padding: 30px; border-radius: 10px; border: 1px solid var(--glass-border);">
+                    <div class="stars" style="color: var(--primary-gold); margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"Exceptional service and a wide range of luxury cars. The EMI options they provided were very competitive."</p>
+                    <div class="client-info" style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #333;"></div>
+                        <div>
+                            <h4 style="color: var(--primary-gold);">Priya Kapoor</h4>
+                            <p style="font-size: 0.8rem; color: var(--gray-text);">Architect</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="min-width: 350px; background: var(--glass-bg); padding: 30px; border-radius: 10px; border: 1px solid var(--glass-border);">
+                    <div class="stars" style="color: var(--primary-gold); margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"The test drive experience was seamless. They really know their cars. Highly recommended!"</p>
+                    <div class="client-info" style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #333;"></div>
+                        <div>
+                            <h4 style="color: var(--primary-gold);">Vikram Singh</h4>
+                            <p style="font-size: 0.8rem; color: var(--gray-text);">Tech Lead</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery" style="padding: var(--section-padding);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our <span>Showroom</span></h2>
+                <p>A glimpse into our world-class facility and the moments of joy we share with our customers.</p>
+            </div>
+            <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                <div class="gallery-item reveal" style="height: 250px; overflow: hidden; border-radius: 8px;">
+                    <img src="assets/suv.jpg" alt="Car 1" style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);">
+                </div>
+                <div class="gallery-item reveal" style="height: 250px; overflow: hidden; border-radius: 8px;">
+                    <img src="assets/sedan.jpg" alt="Car 2" style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);">
+                </div>
+                <div class="gallery-item reveal" style="height: 250px; overflow: hidden; border-radius: 8px;">
+                    <img src="assets/electric.jpg" alt="Car 3" style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);">
+                </div>
+                <div class="gallery-item reveal" style="height: 250px; overflow: hidden; border-radius: 8px;">
+                    <img src="assets/premium_sedan.jpg" alt="Car 4" style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Get In <span>Touch</span></h2>
+                <p>Have questions? Our experts are here to help you choose the perfect vehicle.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div class="contact-info-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>123 Luxury Lane, Cyber Hub, Gurgaon, Haryana, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>info@luxemotors.in</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon - Sat: 10:00 AM - 8:00 PM<br>Sun: 11:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form reveal">
+                    <form id="enquiryForm">
+                        <div class="input-row">
+                            <input type="text" placeholder="Full Name" required>
+                            <input type="tel" placeholder="Phone Number" required>
+                        </div>
+                        <input type="email" placeholder="Email Address" required>
+                        <select style="width: 100%; padding: 15px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--light-text); border-radius: 5px; margin-bottom: 20px;">
+                            <option value="">Select Interested Category</option>
+                            <option value="suv">SUV</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="electric">Electric</option>
+                        </select>
+                        <textarea placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn btn-gold" style="width: 100%;">Send Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo footer-logo">LUXE<span>MOTORS</span></div>
+                    <p style="color: var(--gray-text);">The ultimate destination for luxury cars in India. Experience unparalleled service and a collection that defines status.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#collection">Collection</a></li>
+                        <li><a href="#offers">Offers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Finance Partners</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Newsletter</h4>
+                    <p style="color: var(--gray-text); margin-bottom: 15px;">Subscribe for latest arrivals and offers.</p>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="email" placeholder="Email" style="padding: 10px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: white; flex: 1;">
+                        <button class="btn btn-gold" style="padding: 10px;">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Luxe Motors India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="section-header" style="margin-bottom: 30px;">
+                <h2>Book <span>Test Drive</span></h2>
+            </div>
+            <form id="testDriveForm">
+                <input type="text" placeholder="Full Name" required style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--darker-bg); border: 1px solid var(--glass-border); color: white;">
+                <input type="tel" placeholder="Phone Number" required style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--darker-bg); border: 1px solid var(--glass-border); color: white;">
+                <select style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--darker-bg); border: 1px solid var(--glass-border); color: white;">
+                    <option value="">Select Car Model</option>
+                    <option value="suv1">Range Rover Vogue</option>
+                    <option value="sedan1">Mercedes S-Class</option>
+                    <option value="electric1">Tesla Model S</option>
+                    <option value="suv2">BMW X7</option>
+                </select>
+                <input type="date" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--darker-bg); border: 1px solid var(--glass-border); color: white;">
+                <button type="submit" class="btn btn-gold" style="width: 100%;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Car Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-modal" onclick="closeDetailsModal()">&times;</span>
+            <div id="detailsContent" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <!-- Content will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="btn btn-gold" style="position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px; border-radius: 50%; display: none; justify-content: center; align-items: center;">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
